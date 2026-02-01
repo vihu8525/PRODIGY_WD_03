@@ -1,0 +1,316 @@
+:root{
+  --glass-bg: rgba(150, 47, 47, 0.1);
+  --glass-border: rgba(255,255,255,0.18);
+  --accent:#7c7cff;
+  --x-color:#4ade80;
+  --o-color:#f87171;
+  --text:#ffffff;
+  --soft-text:#cbd5e1;
+}
+
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', system-ui, Arial;
+}
+
+/* 🌈 Modern Gradient Background */
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #8e7d4340, transparent 40%),
+    radial-gradient(circle at 80% 30%, #6fbeca40, transparent 40%),
+    radial-gradient(circle at 50% 80%, #d762b640, transparent 45%),
+    linear-gradient(135deg,#3c69d0,#1d223b,#020617);
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* Glass Effect */
+.glass{
+  background:rgba(88, 115, 179, 0.6);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--glass-border);
+}
+
+/* Navbar */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 28px;
+}
+
+.brand{
+  font-weight:700;
+  font-size:22px;
+  letter-spacing:0.5px;
+}
+
+.subtitle{
+  font-size:13px;
+  opacity:0.75;
+}
+
+/* Layout */
+.main{
+  min-height:calc(100vh - 70px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* 🧊 Main Card */
+.card{
+  width:100%;
+  max-width:430px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(22px);
+  border:1px solid var(--glass-border);
+  border-radius:30px;
+  padding:38px;
+  text-align:center;
+  box-shadow:
+    0 40px 90px rgba(0,0,0,0.6),
+    inset 0 0 20px rgba(255,255,255,0.03);
+  animation:fadeIn 0.9s ease;
+  transition:0.4s ease;
+  transform:scale(1);
+}
+
+/* 🔥 Hover Zoom */
+.card:hover{
+  transform:scale(1.07);
+  box-shadow:
+    0 50px 120px rgba(0,0,0,0.8),
+    0 0 40px rgba(124,124,255,0.45);
+}
+/* Card Base */
+/* Card Base */
+.animated-card{
+  position:relative;
+  border-radius:22px;
+  background:rgba(15,23,42,0.85); /* card body */
+  backdrop-filter:blur(10px);
+  z-index:0;
+  overflow:hidden;
+}
+
+/* 🌈 Animated Border ONLY */
+.animated-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:2px;                 /* border thickness */
+  border-radius:22px;
+  background:linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8,
+    #ff0000
+  );
+  background-size:400% 400%;
+  animation:borderMove 6s linear infinite;
+
+  /* Mask = show only border */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+
+  z-index:-1;               /* 🔥 SEND BEHIND CONTENT */
+  pointer-events:none;      /* 🔥 ALLOW CLICKS THROUGH */
+}
+
+/* Hover Effect */
+.animated-card:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 40px rgba(124,124,255,0.4);
+}
+
+/* Animation */
+@keyframes borderMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+
+/* Animation */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:34px;
+  margin-bottom:6px;
+  background:linear-gradient(135deg,#7c7cff,#22d3ee,#a855f7);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.tagline{
+  font-size:14px;
+  color:var(--soft-text);
+  margin-bottom:18px;
+}
+
+.status{
+  margin:16px 0;
+  font-weight:600;
+  color:#93c5fd;
+}
+
+/* Board */
+.board{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:14px;
+  margin:22px 0;
+}
+
+/* Cells */
+.cell{
+  aspect-ratio:1/1;
+  background:rgba(255,255,255,0.07);
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:44px;
+  font-weight:800;
+  cursor:pointer;
+  transition:0.35s ease;
+  box-shadow:inset 0 0 12px rgba(255,255,255,0.04);
+}
+
+.cell:hover{
+  background:rgba(124,124,255,0.18);
+  transform:scale(1.08);
+  box-shadow:
+    0 0 18px rgba(124,124,255,0.4),
+    inset 0 0 12px rgba(255,255,255,0.05);
+}
+
+/* X O Colors */
+.cell.x{color:var(--x-color);}
+.cell.o{color:var(--o-color);}
+
+/* Button */
+/* Button Base */
+.btn{
+  margin-top:18px;
+  width:100%;
+  padding:15px;
+  border-radius:18px;
+  border:none;
+  font-weight:700;
+  letter-spacing:0.5px;
+  cursor:pointer;
+  position:relative;
+  z-index:1;
+  background:transparent;
+  color:white;
+  overflow:hidden;
+}
+
+/* 🌈 Animated Border Reset Button */
+.reset{
+  background:rgba(15,23,42,0.6);
+  backdrop-filter:blur(10px);
+}
+
+/* Border Animation Layer */
+.reset::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+  background:linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8,
+    #ff0000
+  );
+  background-size:300% 300%;
+  animation:borderMove 4s linear infinite;
+  z-index:-1;
+}
+
+/* Inner Background Layer */
+.reset::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:16px;
+  background:rgba(15,23,42,0.85);
+  z-index:-1;
+}
+
+/* Hover Effect */
+.reset:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 0 25px rgba(124,124,255,0.6);
+}
+
+/* Animation */
+@keyframes borderMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Result Screen */
+.game-result{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:rgba(2,6,23,0.92);
+  backdrop-filter:blur(12px);
+  z-index:10;
+  border-radius:22px;
+  text-align:center;
+  animation:fadeIn 0.6s ease;
+}
+
+.game-result h1{
+  font-size:3rem;
+  font-weight:800;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);
+  -webkit-background-clip:text;
+  color:transparent;
+  margin-bottom:25px;
+  animation:pop 0.6s ease;
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes pop{
+  0%{transform:scale(0.5); opacity:0;}
+  100%{transform:scale(1); opacity:1;}
+}
